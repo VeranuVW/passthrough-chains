@@ -191,8 +191,13 @@
   "chain": "Apple TV → LG C6 → eARC → LG S80TR",
   "date": "2026-12-20",
   "extra": "Rooted + lg-earc-192k. WOW Orchestra off. Apple TV menu/click sounds off (they caused pops).",
-  "formats": {},
-  "notes": "Reported working. LG 2025+ TVs have no DTS, so no DTS-HD.",
+  "formats": {
+   "truehd": "yes",
+   "dts": "no",
+   "dtshd": "no",
+   "dtsx": "no"
+  },
+  "notes": "TrueHD works, DTS doesn’t: LG 2025+ TVs (C6) have no DTS at all.",
   "sniff": "unknown",
   "status": "works",
   "tester": "itsrymo",
