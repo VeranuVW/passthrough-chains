@@ -98,6 +98,9 @@ main h2{font-size:clamp(26px,4vw,38px)}
 .row strong{font-size:16px}
 .row strong em{font-style:normal;font-weight:600;font-size:13px;margin-left:6px}
 .row span{font-size:13px;color:var(--ink2)}
+.cc{display:inline-block;font-style:normal;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;margin:6px 6px 0 0;border:1px solid var(--line)}
+.c-works{color:var(--ok);border-color:rgba(56,242,176,.45)}.c-partial{color:var(--part);border-color:rgba(255,181,71,.45)}.c-fails{color:var(--no);border-color:rgba(255,79,99,.45)}.c-unknown{color:var(--mute)}
+.conn{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:var(--ink2);margin-left:6px;white-space:nowrap}
 .t-works{color:var(--ok)}.t-partial{color:var(--part)}.t-fails{color:var(--no)}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow-y:auto}
 .modal[hidden]{display:none}
@@ -251,6 +254,15 @@ function audioGroup(r){const a=String(r.audio||""),type=r.atype==="AVR"?"AVR":"S
   return {key:n+"|"+type,name:n,type};}
 const ICON={works:"✓",partial:"~",fails:"✕",unknown:"?"};
 const WORD={works:"Works",partial:"Lossy only",fails:"Doesn’t work",unknown:"Not tested yet"};
+function connOf(r){const c=String(r.chain||""),segs=c.split(/\s*→\s*/),s1=segs[1]||"";
+  if(/ezcoo|extractor|AX3\d0|feintech/i.test(s1))return "Extractor";
+  if(!segs[1]||/not reported|exact chain/i.test(c))return "";
+  if(/HDMI in|HDMI 1|\(direct\)|soundbar|\bAVR\b|HW-|STR-|HT-A|Denon|Marantz|Yamaha|NAD|Onkyo/i.test(s1))return "Direct";
+  if(/\beARC\b/.test(c))return "eARC";
+  if(/\bARC\b/.test(c))return "ARC";
+  return "";}
+const CONNL={Direct:"Direct",eARC:"Via TV (eARC)",ARC:"Via TV (ARC)",Extractor:"Via extractor"};
+const connChips=rs=>{const m=groupBy(rs.filter(r=>connOf(r)),connOf);return ["Direct","eARC","ARC","Extractor"].filter(k=>m.has(k)).map(k=>{const st=best(m.get(k));return `<i class="cc c-${st}">${CONNL[k]} ${ICON[st]}</i>`}).join("")};
 const groupBy=(rs,f)=>{const m=new Map();rs.forEach(r=>{const k=f(r);if(!m.has(k))m.set(k,[]);m.get(k).push(r)});return m};
 const audName=r=>String(r.audio||"").split(" + ")[0].replace(/\s*\((model|version) not reported\)/i," (model unknown)").replace(/\s*\(as reported\)|\s*\(Gen 1\)/i,"").trim()||"Unknown";
 const TVST={"LG (not rooted)":"partial","Samsung":"partial","Philips":"partial","Panasonic":"fails","Sony":"works","LG (rooted + unlock)":"works","Hisense":"works","Projector":"works"};
@@ -262,8 +274,8 @@ const TVNOTE={"Sony":"Adds the missing flag, so even AVRs that don’t sniff wor
 "Samsung":"Changes the stream: lossy only so far.","Philips":"Blocks TrueHD / DTS-HD: lossy only.","Panasonic":"Didn’t pass bitstream in the one test.",
 "Hisense":"U7N passes the stream untouched.","Projector":"AetherionMax and Hisense C5 pass the stream untouched.","TV not reported":"Setups where the Apple TV goes straight into the audio device."};
 const SNIFF={yes:"Sniffs: works plugged in directly or behind a clean TV.",no:"Doesn’t sniff: needs a Sony TV or rooted LG in between.",unknown:""};
-function rowHtml(name,rs,note,fixed){const st=fixed||best(rs),n=rs.length,i=views.push({title:name,sub:`${WORD[st]} · ${n} setup${n>1?"s":""} tested`,rows:rs.slice().sort(byStatus)})-1;
-  return `<button class="row" type="button" data-v="${i}"><div class="b bg-${st}">${ICON[st]}</div><strong>${esc(name)}<em class="t-${st}">${WORD[st]}</em></strong><span>${esc(note||`${n} setup${n>1?"s":""} tested`)}</span></button>`;}
+function rowHtml(name,rs,note,fixed,noConn){const st=fixed||best(rs),n=rs.length,i=views.push({title:name,sub:`${WORD[st]} · ${n} setup${n>1?"s":""} tested`,rows:rs.slice().sort(byStatus)})-1;
+  return `<button class="row" type="button" data-v="${i}"><div class="b bg-${st}">${ICON[st]}</div><strong>${esc(name)}<em class="t-${st}">${WORD[st]}</em></strong><span>${esc(note||`${n} setup${n>1?"s":""} tested`)}${noConn?"":"<br>"+connChips(rs)}</span></button>`;}
 function render(){
   $("msg").textContent=rows.length?"":"No setups yet — be the first to add one.";
   views=[];
@@ -271,7 +283,7 @@ function render(){
   const tvs=groupBy(rows,tvGroup);
   tvs.delete("TV not reported");
   const tvOrd=[...tvs.keys()].sort((a,b)=>(RANK[TVST[a]||best(tvs.get(a))]??3)-(RANK[TVST[b]||best(tvs.get(b))]??3)||tvs.get(b).length-tvs.get(a).length);
-  $("gTv").innerHTML=tvOrd.filter(g=>g!=="LG (not rooted)").map(g=>rowHtml(g,tvs.get(g),TVNOTE[g],TVST[g])).join("");
+  $("gTv").innerHTML=tvOrd.filter(g=>g!=="LG (not rooted)").map(g=>rowHtml(g,tvs.get(g),TVNOTE[g],TVST[g],true)).join("");
   for(const [id,type] of [["gBar","Soundbar"],["gAvr","AVR"]]){
     const m=groupBy(rows.filter(r=>(r.atype==="AVR"?"AVR":"Soundbar")===type),audName);
     $(id).innerHTML=ord(m).map(g=>{const rs=m.get(g),sn=rs.some(r=>r.sniff==="yes")?"yes":rs.some(r=>r.sniff==="no")?"no":"unknown";return rowHtml(g,rs,SNIFF[sn])}).join("");
@@ -286,13 +298,13 @@ function render(){
 function verdict(){
   const tv=$("pTv").value,au=$("pAud").value,el=$("verdict");
   if(!tv||!au){el.innerHTML='<div class="big bg-unknown">?</div><div><h3>Choose your devices</h3><p>The answer shows up here.</p></div>';return}
-  const isDirect=r=>/not reported/i.test(r.tv||"")||!/→.*→/.test(r.chain||"")&&/direct|HDMI in|HDMI 1/i.test(r.chain||"");
+  const isDirect=r=>connOf(r)==="Direct";
   const audRows=rows.filter(r=>audName(r)===au);
   const match=audRows.filter(r=>tv==="direct"?isDirect(r):tvGroup(r)===tv);
   let st,h,p,guess=false;
   if(match.length){st=best(match);const top=match.slice().sort(byStatus)[0];
     const ok=FMT.filter(([k])=>top.formats?.[k]==="yes").map(([,l])=>l);
-    h=WORD[st];p=(tv==="LG (not rooted)"?"Every LG TV needs root for bitstream: root it and install the lg-earc-192k unlock. ":"")+(ok.length?"Confirmed: "+ok.join(", ")+". ":"")+(st==="partial"?"Lossless (TrueHD / DTS-HD) didn’t come through; DD, DD+ and DTS do.":st==="fails"?"Testers got static or no bitstream.":"")+` Based on ${match.length} tested setup${match.length>1?"s":""}.`;}
+    h=WORD[st];p=(tv==="LG (not rooted)"?"Every LG TV needs root for bitstream: root it and install the lg-earc-192k unlock. ":"")+(ok.length?"Confirmed: "+ok.join(", ")+". ":"")+(st==="partial"?"Lossless (TrueHD / DTS-HD) didn’t come through; DD, DD+ and DTS do.":st==="fails"?"Testers got static or no bitstream.":"")+` Based on ${match.length} tested setup${match.length>1?"s":""}`+(connOf(top)?`, connected ${connOf(top)==="Direct"?"directly":CONNL[connOf(top)].replace("Via","via")}`:"")+".";}
   else{const sn=audRows.some(r=>r.sniff==="yes")?"yes":audRows.some(r=>r.sniff==="no")?"no":"unknown";
     const tvRows=rows.filter(r=>tvGroup(r)===tv),tvOk=tv==="direct"?null:best(tvRows);
     const isAvr=audRows.some(r=>r.atype==="AVR");
@@ -321,7 +333,7 @@ function card(r){{
     const f=FMT.filter(([k])=>r.formats?.[k]).map(([k,l])=>`<span class="f ${esc(r.formats[k])}" title="${esc(VAL[r.formats[k]]||"")}">${l}</span>`).join("");
     const sniff=r.sniff==="yes"?"sniffs":r.sniff==="no"?"no sniff":"sniff unknown";
     return `<button class="card" type="button" aria-expanded="false" data-id="${esc(r.id)}">
-<div class="top"><h3>${esc(r.audio)} <small style="font-weight:400;color:var(--mute);font-size:14px">· ${esc(r.atype)} · ${sniff}</small></h3><span class="pill ${esc(r.status)}">${esc(ST[r.status]||"")}</span></div>
+<div class="top"><h3>${esc(r.audio)} <small style="font-weight:400;color:var(--mute);font-size:14px">· ${esc(r.atype)} · ${sniff}</small></h3><span><span class="pill ${esc(r.status)}">${esc(ST[r.status]||"")}</span>${connOf(r)?`<span class="conn">${CONNL[connOf(r)]}</span>`:""}</span></div>
 <div class="chain">${chainHtml(r.chain)}</div>
 <div class="fmts">${f||'<span class="meta">No formats reported</span>'}</div>
 <div class="meta">${esc(r.tv)} · ${esc(r.atv)} · tvOS ${esc(r.tvos||"?")}</div>
@@ -329,7 +341,7 @@ function card(r){{
 <dt>TV</dt><dd>${esc(r.tv)}${r.tvfw?" ("+esc(r.tvfw)+")":""}</dd>
 <dt>Apple TV</dt><dd>${esc(r.atv)}, tvOS ${esc(r.tvos||"?")}</dd>
 <dt>Audio device</dt><dd>${esc(r.audio)} (${esc(r.atype)})</dd>
-<dt>Sniff</dt><dd>${esc(r.sniff==="yes"?"Yes":r.sniff==="no"?"No":"Unknown")}</dd>
+${connOf(r)?`<dt>Connection</dt><dd>${CONNL[connOf(r)]}</dd>`:""}<dt>Sniff</dt><dd>${esc(r.sniff==="yes"?"Yes":r.sniff==="no"?"No":"Unknown")}</dd>
 ${r.extra?`<dt>Extra / tweaks</dt><dd>${esc(r.extra)}</dd>`:""}
 ${r.zappy?`<dt>Zappy</dt><dd>${esc(r.zappy)}</dd>`:""}
 ${FMT.filter(([k])=>r.formats?.[k]).map(([k,l])=>`<dt>${l}</dt><dd>${esc(VAL[r.formats[k]])}</dd>`).join("")}
