@@ -21,8 +21,8 @@
   "id": "chase-c3",
   "atv": "Apple TV 4K (gen not reported)",
   "atype": "Soundbar",
-  "audio": "Sonos Arc Ultra",
-  "chain": "Apple TV → LG C3 → eARC → Sonos Arc Ultra",
+  "audio": "Sonos Arc",
+  "chain": "Apple TV → LG C3 → eARC → Sonos Arc",
   "date": "2026-12-19",
   "extra": "Rooted + lg-earc-192k. Change Format off, Continuous Audio off; restarted Apple TV and re-authorised HDMI in Zappy.",
   "formats": {
