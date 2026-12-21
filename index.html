@@ -243,7 +243,7 @@ const VAGUE=/not reported|model unknown|unknown model|^\s*(sonos|samsung|denon|m
 const byStatus=(a,b)=>(RANK[a.status]??3)-(RANK[b.status]??3)||String(b.date).localeCompare(String(a.date));
 function tvGroup(r){const t=String(r.tv||""),all=[t,r.tvfw,r.extra].join(" ");
   if(/projector/i.test(t))return "Projector";
-  if(!t||/not reported/i.test(t))return "TV not reported";
+  if(!t||/^\s*not reported/i.test(t))return "TV not reported";
   if(/^lg/i.test(t))return /rooted|earc-192k|unlock/i.test(all)?"LG (rooted + unlock)":"LG (not rooted)";
   return t.split(/[\s(]/)[0];}
 function audioGroup(r){const a=String(r.audio||""),type=r.atype==="AVR"?"AVR":"Soundbar";
@@ -271,7 +271,7 @@ function render(){
   const tvs=groupBy(rows,tvGroup);
   tvs.delete("TV not reported");
   const tvOrd=[...tvs.keys()].sort((a,b)=>(RANK[TVST[a]||best(tvs.get(a))]??3)-(RANK[TVST[b]||best(tvs.get(b))]??3)||tvs.get(b).length-tvs.get(a).length);
-  $("gTv").innerHTML=tvOrd.map(g=>rowHtml(g,tvs.get(g),TVNOTE[g],TVST[g])).join("");
+  $("gTv").innerHTML=tvOrd.filter(g=>g!=="LG (not rooted)").map(g=>rowHtml(g,tvs.get(g),TVNOTE[g],TVST[g])).join("");
   for(const [id,type] of [["gBar","Soundbar"],["gAvr","AVR"]]){
     const m=groupBy(rows.filter(r=>(r.atype==="AVR"?"AVR":"Soundbar")===type),audName);
     $(id).innerHTML=ord(m).map(g=>{const rs=m.get(g),sn=rs.some(r=>r.sniff==="yes")?"yes":rs.some(r=>r.sniff==="no")?"no":"unknown";return rowHtml(g,rs,SNIFF[sn])}).join("");
