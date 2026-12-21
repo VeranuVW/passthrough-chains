@@ -738,10 +738,10 @@
  },
  {
   "id": "yuhasebe-sony-marantz",
-  "atv": "Apple TV 4K (gen not reported)",
+  "atv": "Apple TV 4K (3rd gen)",
   "atype": "AVR",
-  "audio": "Marantz Cinema 40 / Cinema 70s",
-  "chain": "Apple TV → Sony Bravia → eARC → Marantz",
+  "audio": "Marantz Cinema 40",
+  "chain": "Apple TV → Sony Bravia → eARC → Marantz Cinema 40",
   "date": "2026-12-20",
   "extra": "",
   "formats": {
@@ -755,7 +755,29 @@
   "tester": "yuhasebe",
   "tv": "Sony Bravia A90J / Bravia 8 Mark II",
   "tvfw": "",
-  "tvos": "",
+  "tvos": "27.3",
+  "zappy": ""
+ },
+ {
+  "id": "yuhasebe-sony-cinema70s",
+  "atv": "Apple TV 4K (3rd gen)",
+  "atype": "AVR",
+  "audio": "Marantz Cinema 70s",
+  "chain": "Apple TV → Sony Bravia → eARC → Marantz Cinema 70s",
+  "date": "2026-12-20",
+  "extra": "",
+  "formats": {
+   "dtsx": "yes",
+   "truehd": "yes",
+   "truehd_atmos": "yes"
+  },
+  "notes": "The Sony TV adds the missing flag. Apple TV straight into the Marantz doesn’t work for these codecs.",
+  "sniff": "no",
+  "status": "works",
+  "tester": "yuhasebe",
+  "tv": "Sony Bravia A90J / Bravia 8 Mark II",
+  "tvfw": "",
+  "tvos": "27.3",
   "zappy": ""
  },
  {
