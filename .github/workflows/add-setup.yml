@@ -37,7 +37,7 @@ jobs:
               tvfw: g('TV firmware / OS (and rooted or not)'),
               atv: g('Apple TV model'),
               tvos: g('tvOS version'),
-              zappy: g('Zappy build'),
+              zappy: g('App + version / build') || g('Zappy build'),
               atype: g('Audio device type') === 'AVR' ? 'AVR' : 'Soundbar',
               audio: g('Soundbar / AVR (brand + exact model)'),
               sniff: ({"Yes":"yes","No":"no"})[g('Does it sniff the bitstream?')] || 'unknown',

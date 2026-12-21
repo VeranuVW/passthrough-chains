@@ -1,12 +1,12 @@
 name: Add my setup
-description: Report how Zappy's Direct Receiver Audio (bitstream) works on your gear
+description: Report how 8ch / 192 kHz bitstream passthrough works on your gear
 title: "[Setup] TV + soundbar/AVR"
 labels: ["setup"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for testing! Fill in what you actually tested with Zappy's **Direct Receiver Audio**. Use the **exact model** of your soundbar/AVR: setups without a model aren't shown.
+        Thanks for testing! Fill in what you actually tested with an app that supports **8ch / 192 kHz passthrough**. Use the **exact model** of your soundbar/AVR: setups without a model aren't shown.
         Your setup appears on the list once it's checked.
   - type: input
     id: tester
@@ -31,7 +31,7 @@ body:
     validations: {required: true}
   - type: input
     id: zappy
-    attributes: {label: Zappy build, placeholder: "813"}
+    attributes: {label: App + version / build, placeholder: "e.g. app name, build 813"}
   - type: dropdown
     id: atype
     attributes: {label: Audio device type, options: [Soundbar, AVR]}

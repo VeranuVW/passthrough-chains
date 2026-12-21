@@ -1,6 +1,6 @@
-# Zappy bitstream chains
+# Bitstream passthrough chains
 
-Which TV + soundbar/AVR combinations work with Zappy's Direct Receiver Audio (bitstream from Apple TV).
+Which TV + soundbar/AVR combinations work with Apple TV apps that support 8ch / 192 kHz bitstream passthrough.
 
 **Page:** https://veranuvw.github.io/zappy-chains/
 

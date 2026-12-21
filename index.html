@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zappy bitstream chains</title>
+<title>Bitstream passthrough chains</title>
 <meta name="theme-color" content="#000000">
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,8 +40,8 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .btn.ghost{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid rgba(255,255,255,.14)}
 </style>
 <header class="hero"><div class="wrap">
-<h1>Which bitstream chains <span class="grad">work</span> with Zappy</h1>
-<p>Tested setups from Zappy testers: TV, Apple TV + tvOS, soundbar or AVR, and whether the audio device can “sniff” the bitstream. Pick your TV and soundbar or AVR and see straight away if it works. Every result comes from a real tester.</p>
+<h1>Which bitstream chains <span class="grad">work</span> with 8ch / 192 kHz passthrough apps</h1>
+<p>Tested setups from testers of apps with 8ch / 192 kHz passthrough: TV, Apple TV + tvOS, soundbar or AVR, and whether the audio device can “sniff” the bitstream. Pick your TV and soundbar or AVR and see straight away if it works. Every result comes from a real tester.</p>
 <div class="flow" aria-label="Example chain">
 <div class="node">Apple TV<small>model + tvOS</small></div><span class="arr">→</span>
 <div class="node">TV / switch<small>HDMI · eARC</small></div><span class="arr">→</span>
@@ -152,7 +152,7 @@ legend{font-weight:600;font-size:14px;padding:0 6px}
 </style>
 <section class="add" id="add"><div class="wrap">
 <h2>Add your setup</h2>
-<p>Tested Zappy’s Direct Receiver Audio? Fill in the short form: TV, Apple TV + tvOS, soundbar/AVR, sniff and which formats worked. Once it’s checked, it shows up here automatically.</p>
+<p>Tested bitstream in an app with 8ch / 192 kHz passthrough? Fill in the short form: TV, Apple TV + tvOS, soundbar/AVR, sniff and which formats worked. Once it’s checked, it shows up here automatically.</p>
 <div class="actions" style="margin-top:18px"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeVWGQto98RXYKNgPBxSzWFjqbOmDtITDJWX0ltM-Jx4dpYPg/viewform">Add my setup</a><a class="btn ghost" href="https://github.com/VeranuVW/zappy-chains/issues/new?template=add-setup.yml">Or via GitHub</a><span style="color:var(--mute);font-size:14px">No account needed. Takes about two minutes.</span></div>
 </div></section>
 <div class="wrap">
@@ -202,8 +202,8 @@ legend{font-weight:600;font-size:14px;padding:0 6px}
 <h2>What “sniff” means, and how to check it</h2>
 <div class="cols">
 <div><h3>The short version</h3><p>Some soundbars and AVRs look inside the incoming audio for a Dolby or DTS signature, even when the source announces it as regular PCM. If they find one, they switch to decoding it. That auto-detection is “sniffing”.</p></div>
-<div><h3>Why it matters for Zappy</h3><p>Whether bitstream reaches your speakers intact depends on the audio device recognising it. A device that sniffs shows the real format; one that doesn’t may show PCM or play noise.</p></div>
-<div><h3>How to test yours</h3><p>Play a TrueHD Atmos or DTS-HD track in Zappy and look at the soundbar app or AVR display. “Dolby TrueHD / Atmos” or “DTS-HD MA” means it sniffs. “PCM” or “Multi Ch In”, or loud static, means it doesn’t (or the chain in between changes the signal).</p></div>
+<div><h3>Why it matters for passthrough apps</h3><p>Whether bitstream reaches your speakers intact depends on the audio device recognising it. A device that sniffs shows the real format; one that doesn’t may show PCM or play noise.</p></div>
+<div><h3>How to test yours</h3><p>Play a TrueHD Atmos or DTS-HD track in your passthrough app and look at the soundbar app or AVR display. “Dolby TrueHD / Atmos” or “DTS-HD MA” means it sniffs. “PCM” or “Multi Ch In”, or loud static, means it doesn’t (or the chain in between changes the signal).</p></div>
 </div>
 </div></section>
 
@@ -223,7 +223,7 @@ legend{font-weight:600;font-size:14px;padding:0 6px}
 <div><h3>Two conditions</h3><p>Lossless bitstream (TrueHD, DTS-HD, DTS:X) works when <b>either</b> the soundbar/AVR sniffs, <b>or</b> the TV in between adds the missing flag. In both cases the TV must pass the stream on untouched. A device that doesn’t sniff, plugged straight into the Apple TV, plays static.</p></div>
 <div><h3>Usually works</h3><ul><li>Sonos, Samsung HW-Q990F / Q990H / Q930F: these sniff</li><li>Sony TVs (A95L, A90J, Bravia 8 / 8 II): they add the flag, so any AVR behind them works</li><li>LG only when rooted with <a href="https://github.com/qooode/lg-earc-192k">lg-earc-192k</a> (AV Receiver Fix on for AVRs). LG G5 / C5 and newer have no DTS at all</li><li>Hisense U7N, ezcoo 2.1 extractor on Atmos EDID</li></ul></div>
 <div><h3>Usually doesn’t (yet)</h3><ul><li>Every LG that isn’t rooted, Samsung S90D/S90F, Philips and Panasonic HZ1000 change the stream</li><li>Most Denon, Marantz, Yamaha, Sony and NAD AVRs, Samsung Q990D/Q950 and Sony HT-A7000 don’t sniff when connected directly</li><li>Feintech AX310/AX340 as TV bypass</li><li>Apple TV 4K 1st/2nd gen and HD: DD, DD+ and DTS core only</li></ul></div>
-<div><h3>Settings that matter</h3><p>Apple TV: tvOS 27.3, Change Format <code>Off</code>, Dolby Atmos <code>On</code>, Continuous Audio Connection, Reduce Loud Sounds, Enhance Dialogue and menu/click sounds <code>Off</code>. TV: eARC on, Digital Sound Output <code>Pass Through</code>, no audio delay or sound processing. After changing anything, re-authorise the HDMI connection in Zappy.</p></div>
+<div><h3>Settings that matter</h3><p>Apple TV: tvOS 27.3, Change Format <code>Off</code>, Dolby Atmos <code>On</code>, Continuous Audio Connection, Reduce Loud Sounds, Enhance Dialogue and menu/click sounds <code>Off</code>. TV: eARC on, Digital Sound Output <code>Pass Through</code>, no audio delay or sound processing. After changing anything, re-authorise the HDMI connection in your app if it has that option.</p></div>
 </div>
 </div></section>
 
@@ -343,7 +343,7 @@ function card(r){{
 <dt>Audio device</dt><dd>${esc(r.audio)} (${esc(r.atype)})</dd>
 ${connOf(r)?`<dt>Connection</dt><dd>${CONNL[connOf(r)]}</dd>`:""}<dt>Sniff</dt><dd>${esc(r.sniff==="yes"?"Yes":r.sniff==="no"?"No":"Unknown")}</dd>
 ${r.extra?`<dt>Extra / tweaks</dt><dd>${esc(r.extra)}</dd>`:""}
-${r.zappy?`<dt>Zappy</dt><dd>${esc(r.zappy)}</dd>`:""}
+${r.zappy?`<dt>App / build</dt><dd>${esc(r.zappy)}</dd>`:""}
 ${FMT.filter(([k])=>r.formats?.[k]).map(([k,l])=>`<dt>${l}</dt><dd>${esc(VAL[r.formats[k]])}</dd>`).join("")}
 ${r.notes?`<dt>Notes</dt><dd>${esc(r.notes)}</dd>`:""}
 <dt>Tested by</dt><dd>${esc(r.tester)}${r.date?", "+esc(r.date):""}</dd>

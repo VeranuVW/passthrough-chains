@@ -24,7 +24,7 @@
   "audio": "Sonos Arc",
   "chain": "Apple TV → LG C3 → eARC → Sonos Arc",
   "date": "2026-12-19",
-  "extra": "Rooted + lg-earc-192k. Change Format off, Continuous Audio off; restarted Apple TV and re-authorised HDMI in Zappy.",
+  "extra": "Rooted + lg-earc-192k. Change Format off, Continuous Audio off; restarted Apple TV and re-authorised HDMI in the app.",
   "formats": {
    "dd": "yes",
    "dts": "yes",
@@ -112,7 +112,7 @@
   "formats": {
    "truehd": "no"
   },
-  "notes": "Zappy warns Change Format must be Off (it is); bar shows Multi Channel PCM. Leon: put the Apple TV into the LG with AV Receiver Fix on. Still being tested.",
+  "notes": "The app warns Change Format must be Off (it is); bar shows Multi Channel PCM. Leon: put the Apple TV into the LG with AV Receiver Fix on. Still being tested.",
   "sniff": "no",
   "status": "fails",
   "tester": "eucker",
@@ -469,7 +469,7 @@
   "audio": "Sonos Arc Ultra",
   "chain": "Apple TV → Samsung S90D → eARC → Sonos Arc Ultra",
   "date": "2026-12-18",
-  "extra": "Tried Pass-Through, Input Signal Plus on, Anynet+ on, optical output off, re-authorised HDMI in Zappy",
+  "extra": "Tried Pass-Through, Input Signal Plus on, Anynet+ on, optical output off, re-authorised HDMI in the app",
   "formats": {
    "ddp_atmos": "yes",
    "dts": "no",
@@ -497,7 +497,7 @@
    "dd": "no",
    "ddp": "no"
   },
-  "notes": "Zappy says not supported; the TV changes the stream (a Kodi box passes fine through the same TV).",
+  "notes": "The app says not supported; the TV changes the stream (a Kodi box passes fine through the same TV).",
   "sniff": "yes",
   "status": "fails",
   "tester": "sammutd88",
@@ -648,7 +648,7 @@
    "ddp_atmos": "no",
    "truehd_atmos": "no"
   },
-  "notes": "Zappy says the TV/receiver doesn’t support it. Ordered an ezcoo 2.1 instead.",
+  "notes": "The app says the TV/receiver doesn’t support it. Ordered an ezcoo 2.1 instead.",
   "sniff": "yes",
   "status": "fails",
   "tester": "triggersbroom82",
