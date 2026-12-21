@@ -803,7 +803,7 @@
  },
  {
   "id": "onn-tcl-q77k",
-  "tester": "Discord tester",
+  "tester": "XEP",
   "tv": "TCL Q77K",
   "tvfw": "",
   "atv": "Apple TV 4K (3rd gen)",
@@ -815,8 +815,10 @@
   "chain": "Apple TV → Onn 5.1.2 soundbar HDMI in → eARC → TCL Q77K",
   "extra": "",
   "status": "works",
-  "formats": {},
-  "notes": "Full passthrough reported with the Apple TV plugged straight into the soundbar. Formats not listed separately.",
+  "formats": {
+   "truehd": "yes"
+  },
+  "notes": "Full passthrough with the Apple TV plugged straight into the soundbar. TrueHD confirmed; other formats not tested, but should work as far as the soundbar supports them.",
   "date": "2026-12-21"
  }
 ]
