@@ -1,0 +1,66 @@
+name: Add approved setup
+on:
+  issues:
+    types: [labeled]
+permissions:
+  contents: write
+  issues: write
+concurrency: chains
+jobs:
+  add:
+    if: github.event.label.name == 'approved'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = context.payload.issue.body || '';
+            const parts = {};
+            for (const block of body.split(/^### /m).slice(1)) {
+              const nl = block.indexOf('\n');
+              const label = block.slice(0, nl).trim();
+              let val = block.slice(nl + 1).trim();
+              if (val === '_No response_') val = '';
+              parts[label] = val;
+            }
+            const g = l => parts[l] || '';
+            const FMT = [["truehd_atmos","TrueHD Atmos"],["truehd","TrueHD 7.1/5.1"],["ddp_atmos","DD+ Atmos"],["ddp","DD+ 5.1/7.1"],["dd","Dolby Digital"],["dtsx","DTS:X"],["dtshd","DTS-HD MA"],["dts","DTS"],["lpcm","LPCM multichannel"]];
+            const fmap = {"Works":"yes","Core only / partly":"core","Doesn't work":"no"};
+            const formats = {};
+            for (const [k, l] of FMT) { const v = fmap[g(l)]; if (v) formats[k] = v; }
+            const entry = {
+              id: 'gh-' + context.payload.issue.number,
+              tester: g('Your name / Discord handle') || context.payload.issue.user.login,
+              tv: g('TV (brand + model)'),
+              tvfw: g('TV firmware / OS (and rooted or not)'),
+              atv: g('Apple TV model'),
+              tvos: g('tvOS version'),
+              zappy: g('Zappy build'),
+              atype: g('Audio device type') === 'AVR' ? 'AVR' : 'Soundbar',
+              audio: g('Soundbar / AVR (brand + exact model)'),
+              sniff: ({"Yes":"yes","No":"no"})[g('Does it sniff the bitstream?')] || 'unknown',
+              chain: g('How is it connected?'),
+              extra: g('Extra hardware or settings'),
+              status: ({"Works":"works","Partly works":"partial","Doesn't work":"fails"})[g('Overall result')] || 'partial',
+              formats,
+              notes: g('Notes'),
+              date: new Date().toISOString().slice(0, 10)
+            };
+            const list = JSON.parse(fs.readFileSync('chains.json', 'utf8'));
+            const i = list.findIndex(x => x.id === entry.id);
+            if (i >= 0) list[i] = entry; else list.push(entry);
+            fs.writeFileSync('chains.json', JSON.stringify(list, null, 1) + '\n');
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add chains.json
+          git diff --cached --quiet || git commit -m "Add setup from #${{ github.event.issue.number }}"
+          git push
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({...context.repo, issue_number: context.payload.issue.number, body: 'Thanks! Your setup is on the list now (it can take a minute to show up).'});
+            await github.rest.issues.update({...context.repo, issue_number: context.payload.issue.number, state: 'closed', state_reason: 'completed'});

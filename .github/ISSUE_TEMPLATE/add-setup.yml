@@ -1,0 +1,117 @@
+name: Add my setup
+description: Report how Zappy's Direct Receiver Audio (bitstream) works on your gear
+title: "[Setup] TV + soundbar/AVR"
+labels: ["setup"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing! Fill in what you actually tested with Zappy's **Direct Receiver Audio**. Use the **exact model** of your soundbar/AVR: setups without a model aren't shown.
+        Your setup appears on the list once it's checked.
+  - type: input
+    id: tester
+    attributes: {label: Your name / Discord handle}
+    validations: {required: true}
+  - type: input
+    id: tv
+    attributes: {label: TV (brand + model), placeholder: LG OLED55G45LW}
+    validations: {required: true}
+  - type: input
+    id: tvfw
+    attributes: {label: TV firmware / OS (and rooted or not), placeholder: "webOS 26, rooted + lg-earc-192k"}
+  - type: dropdown
+    id: atv
+    attributes:
+      label: Apple TV model
+      options: ["Apple TV 4K (4th gen)", "Apple TV 4K (3rd gen, 128 GB)", "Apple TV 4K (3rd gen, 64 GB)", "Apple TV 4K (2nd gen)", "Apple TV 4K (1st gen)", "Apple TV HD"]
+    validations: {required: true}
+  - type: input
+    id: tvos
+    attributes: {label: tvOS version, placeholder: "27.3"}
+    validations: {required: true}
+  - type: input
+    id: zappy
+    attributes: {label: Zappy build, placeholder: "813"}
+  - type: dropdown
+    id: atype
+    attributes: {label: Audio device type, options: [Soundbar, AVR]}
+    validations: {required: true}
+  - type: input
+    id: audio
+    attributes: {label: Soundbar / AVR (brand + exact model), placeholder: Sonos Arc Ultra}
+    validations: {required: true}
+  - type: dropdown
+    id: sniff
+    attributes:
+      label: Does it sniff the bitstream?
+      description: Plugged straight into the Apple TV, does it show TrueHD / DTS-HD (yes) or PCM / static (no)?
+      options: ["Don't know", "Yes", "No"]
+    validations: {required: true}
+  - type: input
+    id: chain
+    attributes: {label: "How is it connected?", placeholder: "Apple TV → TV HDMI 1 → eARC → soundbar"}
+    validations: {required: true}
+  - type: input
+    id: extra
+    attributes: {label: Extra hardware or settings, placeholder: "ezcoo 2.1 on Atmos EDID, TV passthrough on"}
+  - type: dropdown
+    id: fm_truehd_atmos
+    attributes:
+      label: "TrueHD Atmos"
+      options: ["Not tested", "Works", "Core only / partly", "Doesn't work"]
+      default: 0
+  - type: dropdown
+    id: fm_truehd
+    attributes:
+      label: "TrueHD 7.1/5.1"
+      options: ["Not tested", "Works", "Core only / partly", "Doesn't work"]
+      default: 0
+  - type: dropdown
+    id: fm_ddp_atmos
+    attributes:
+      label: "DD+ Atmos"
+      options: ["Not tested", "Works", "Core only / partly", "Doesn't work"]
+      default: 0
+  - type: dropdown
+    id: fm_ddp
+    attributes:
+      label: "DD+ 5.1/7.1"
+      options: ["Not tested", "Works", "Core only / partly", "Doesn't work"]
+      default: 0
+  - type: dropdown
+    id: fm_dd
+    attributes:
+      label: "Dolby Digital"
+      options: ["Not tested", "Works", "Core only / partly", "Doesn't work"]
+      default: 0
+  - type: dropdown
+    id: fm_dtsx
+    attributes:
+      label: "DTS:X"
+      options: ["Not tested", "Works", "Core only / partly", "Doesn't work"]
+      default: 0
+  - type: dropdown
+    id: fm_dtshd
+    attributes:
+      label: "DTS-HD MA"
+      options: ["Not tested", "Works", "Core only / partly", "Doesn't work"]
+      default: 0
+  - type: dropdown
+    id: fm_dts
+    attributes:
+      label: "DTS"
+      options: ["Not tested", "Works", "Core only / partly", "Doesn't work"]
+      default: 0
+  - type: dropdown
+    id: fm_lpcm
+    attributes:
+      label: "LPCM multichannel"
+      options: ["Not tested", "Works", "Core only / partly", "Doesn't work"]
+      default: 0
+  - type: dropdown
+    id: status
+    attributes: {label: Overall result, options: ["Works", "Partly works", "Doesn't work"]}
+    validations: {required: true}
+  - type: textarea
+    id: notes
+    attributes: {label: Notes, description: "Lip sync, issues, what the soundbar/AVR display shows"}

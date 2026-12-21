@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zappy bitstream chains</title>
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#000;--card:rgba(20,22,27,.52);--card2:rgba(16,18,22,.72);--ink:#f5f5f7;--ink2:rgba(245,245,247,.74);--mute:rgba(245,245,247,.52);--line:rgba(255,255,255,.11);--acc:#46e2ff;--grad:linear-gradient(92deg,#5ce6ff 0%,#3ef0b8 100%);--soft:linear-gradient(135deg,rgba(70,226,255,.16),rgba(56,242,176,.08));--glass:inset 0 1px 0 rgba(255,255,255,.09);--ok:#38f2b0;--part:#ffb547;--no:#ff4f63}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1100px 620px at 50% -120px,rgba(56,84,190,.38),transparent 70%),radial-gradient(800px 500px at 85% 40%,rgba(70,226,255,.07),transparent 70%),var(--bg) fixed;color:var(--ink);font:16px/1.55 Inter,-apple-system,system-ui,sans-serif;overflow-x:clip}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1,h2,h3{font-family:Inter,-apple-system,sans-serif;font-weight:720;letter-spacing:-.025em;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{color:var(--ink);padding:64px 0 40px;text-align:center}
+.hero .wrap{display:flex;flex-direction:column;align-items:center}
+.hero h1{font-size:clamp(38px,7vw,72px);max-width:14ch}
+.hero p{max-width:60ch;color:var(--ink2);margin:18px 0 0;font-size:17px}
+.flow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:30px}
+.node{background:var(--card);backdrop-filter:blur(22px) saturate(160%);box-shadow:var(--glass);border:1px solid var(--line);border-radius:18px;padding:10px 16px;font-weight:600}
+.node small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.arr{color:var(--acc);font-size:22px;font-weight:700}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin-top:30px;background:var(--card);border:1px solid var(--line);box-shadow:var(--glass);border-radius:24px;padding:6px}
+.stats>div{padding:12px 26px;text-align:center}
+.stats b{display:block;font:700 30px/1.1 Inter,sans-serif}
+.stats span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.cta{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--grad);color:#021412;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid rgba(255,255,255,.14)}
+</style>
+<header class="hero"><div class="wrap">
+<h1>Which bitstream chains <span class="grad">work</span> with Zappy</h1>
+<p>Tested setups from Zappy testers: TV, Apple TV + tvOS, soundbar or AVR, and whether the audio device can “sniff” the bitstream. Pick your TV and soundbar or AVR and see straight away if it works. Every result comes from a real tester.</p>
+<div class="flow" aria-label="Example chain">
+<div class="node">Apple TV<small>model + tvOS</small></div><span class="arr">→</span>
+<div class="node">TV / switch<small>HDMI · eARC</small></div><span class="arr">→</span>
+<div class="node">Soundbar / AVR<small>sniff: yes / no</small></div>
+</div>
+<div class="cta"><a class="btn" href="#check">Check my setup</a><a class="btn ghost" href="#add">Add your setup</a><a class="btn ghost" href="#audiobridge">AudioBridge</a><a class="btn ghost" href="#glance">At a glance</a><a class="btn ghost" href="#sniff">What is sniff?</a><a class="btn ghost" href="#learned">What we’ve learned</a></div>
+</div></header>
+
+
+
+<style>
+main{padding:36px 0 40px}
+main h2{font-size:clamp(26px,4vw,38px)}
+.sub{color:var(--ink2);margin:8px 0 18px;max-width:62ch}
+#msg{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--card);backdrop-filter:blur(22px) saturate(160%);box-shadow:var(--glass);border:1px solid var(--line);border-radius:24px;color:var(--ink);font:inherit;padding:18px;cursor:pointer;text-align:start;width:100%;display:block;transition:transform .15s}
+.card:hover{transform:translateY(-2px);border-color:rgba(70,226,255,.35)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h3{font-size:19px}
+.pill{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.works{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.partial{background:color-mix(in srgb,var(--part) 18%,transparent);color:var(--part)}
+.fails{background:color-mix(in srgb,var(--no) 16%,transparent);color:var(--no)}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;font-size:14px}
+.chain span{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.chain i{color:var(--acc);font-style:normal;font-weight:700}
+.fmts{display:flex;flex-wrap:wrap;gap:6px}
+.f{font-size:13px;border-radius:999px;padding:2px 8px;border:1px solid var(--line)}
+.f.yes{border-color:var(--ok);color:var(--ok)}.f.core{border-color:var(--part);color:var(--part)}.f.no{border-color:var(--no);color:var(--no);text-decoration:line-through}
+.meta{font-size:13px;color:var(--mute);margin-top:12px}
+.more{display:none;margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:15px}
+.card[aria-expanded=true] .more{display:block}
+.more dl{display:grid;grid-template-columns:9em 1fr;gap:4px 10px;margin:0}
+.more dt{color:var(--mute)}.more dd{margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mute);margin-bottom:14px;align-items:center}
+.check{background:var(--soft);border:1px solid var(--line);box-shadow:var(--glass);border-radius:32px;padding:22px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.pick label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.pick select{min-height:52px;border-radius:16px;border:1px solid var(--line);background:var(--card2);padding:0 14px;font-size:17px}
+.verdict{margin-top:16px;border-radius:24px;padding:20px 22px;display:flex;gap:18px;align-items:center;border:1px solid var(--line);background:var(--card2)}
+.verdict .big{flex:none;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font:800 32px/1 Inter,sans-serif;color:#000}
+.verdict h3{font-size:clamp(22px,3vw,30px)}
+.verdict p{margin:4px 0 0;color:var(--ink2)}
+.verdict .lnk{background:none;border:0;padding:0;margin-top:8px;color:var(--acc);font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:underline}
+.bg-works{background:var(--ok)}.bg-partial{background:var(--part)}.bg-fails{background:var(--no)}.bg-unknown{background:rgba(255,255,255,.16);color:var(--ink)!important}
+#glance{margin-top:52px}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;align-items:start}
+.col{background:var(--card);border:1px solid var(--line);box-shadow:var(--glass);border-radius:28px;padding:14px}
+.col h3{font-size:20px;padding:6px 8px 10px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;padding:12px 8px;cursor:pointer;border-radius:14px}
+.row:hover{background:rgba(255,255,255,.05)}
+.row .b{grid-row:span 2;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:800 20px/1 Inter,sans-serif;color:#000}
+.row strong{font-size:16px}
+.row strong em{font-style:normal;font-weight:600;font-size:13px;margin-left:6px}
+.row span{font-size:13px;color:var(--ink2)}
+.t-works{color:var(--ok)}.t-partial{color:var(--part)}.t-fails{color:var(--no)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow-y:auto}
+.modal[hidden]{display:none}
+.sheet{width:min(1100px,100%);background:var(--card2);backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--line);box-shadow:var(--glass);border-radius:32px;padding:22px}
+.mhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
+.mhead h2{font-size:clamp(24px,3.4vw,34px)}
+.mhead p{color:var(--ink2);margin:6px 0 0}
+.x{flex:none;width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--ink);font-size:24px;cursor:pointer}
+body.lock{overflow:hidden}
+</style>
+<main><div class="wrap">
+<p id="msg">Loading chains…</p>
+<section class="check" id="check">
+<h2>Does my setup work?</h2>
+<p class="sub">Pick your TV and your soundbar or AVR.</p>
+<div class="pick">
+<label>Your TV<select id="pTv"></select></label>
+<label>Your soundbar / AVR<select id="pAud"></select></label>
+</div>
+<div class="verdict" id="verdict"><div class="big bg-unknown">?</div><div><h3>Choose your devices</h3><p>The answer shows up here.</p></div></div>
+</section>
+<section id="glance">
+<h2>At a glance</h2>
+<p class="sub">The best result anyone got with each device. Tap a row to see the setups behind it.</p>
+<div class="cols3">
+<div class="col"><h3>TVs</h3><div id="gTv"></div></div>
+<div class="col"><h3>Soundbars</h3><div id="gBar"></div></div>
+<div class="col"><h3>AVRs</h3><div id="gAvr"></div></div>
+</div>
+</section>
+</div></main>
+<style>
+.add{background:var(--soft);border-block:1px solid var(--line);padding:48px 0}
+.add h2{font-size:clamp(26px,4vw,38px)}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:20px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+label small{font-weight:400;color:var(--mute)}
+form input,form select,form textarea{min-height:44px;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:8px 12px;font-weight:400}
+.full{grid-column:1/-1}
+fieldset{grid-column:1/-1;border:1px solid var(--line);border-radius:18px;padding:12px 14px;background:var(--card);box-shadow:var(--glass)}
+legend{font-weight:600;font-size:14px;padding:0 6px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
+.fgrid label{grid-template-columns:1fr auto;align-items:center;font-weight:500}
+.fgrid select{min-height:40px}
+.actions{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#formMsg{font-size:15px}
+</style>
+<section class="add" id="add"><div class="wrap">
+<h2>Add your setup</h2>
+<p>Tested Zappy’s Direct Receiver Audio? Fill in the short form on GitHub: TV, Apple TV + tvOS, soundbar/AVR, sniff and which formats worked. Once it’s checked, it shows up here automatically.</p>
+<div class="actions" style="margin-top:18px"><a class="btn" href="https://github.com/VeranuVW/zappy-chains/issues/new?template=add-setup.yml">Add my setup on GitHub</a><span style="color:var(--mute);font-size:14px">Needs a free GitHub account. No account? Post your setup in the Zappy Discord.</span></div>
+</div></section>
+<div class="wrap">
+<style>
+.ab{margin:52px 0;border-radius:32px;padding:clamp(22px,4vw,40px);background:radial-gradient(600px 300px at 15% 0%,rgba(70,226,255,.18),transparent 70%),radial-gradient(500px 300px at 100% 100%,rgba(56,242,176,.14),transparent 70%),var(--card2);border:1px solid rgba(70,226,255,.25);box-shadow:var(--glass);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:800px){.ab{grid-template-columns:1fr}}
+.ab h2{font-size:clamp(28px,4.5vw,44px)}
+.ab p{color:var(--ink2);margin:12px 0 0;max-width:56ch}
+.ab ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ab li{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:12px 14px;font-size:15px}
+.ab li.lk{padding:0}.ab li.lk a{display:block;padding:12px 14px;color:inherit;text-decoration:none;border-radius:18px}.ab li.lk a:hover{background:rgba(70,226,255,.08)}.ab li.lk u{color:var(--acc);text-decoration:none;font-weight:600}
+.ab li b{color:var(--ok);margin-right:6px}
+.ab .btn{margin-top:20px}
+.abmini{margin-top:14px;border-radius:18px;padding:14px 16px;background:var(--soft);border:1px solid rgba(70,226,255,.25);font-size:15px;color:var(--ink2)}
+.abmini a{color:var(--acc);font-weight:600}
+</style>
+<section class="ab" id="audiobridge">
+<div><h2>Doesn’t work for you? <span class="grad">AudioBridge</span> always does.</h2>
+<p>If your TV changes the stream or your soundbar/AVR can’t sniff, AudioBridge skips the Apple TV’s HDMI audio altogether. It works with every Apple TV and every soundbar or AVR that has an HDMI input, with every format the device supports.</p>
+<a class="btn" href="https://audiobridge.zappy-app.dev/early-access">Get AudioBridge early access</a></div>
+<ul>
+<li><b>✓</b>Every Apple TV: HD, 4K 1st, 2nd, 3rd and 4th gen</li>
+<li><b>✓</b>Any TV: nothing to root, no bypass box</li>
+<li><b>✓</b>TrueHD Atmos, DTS:X, DTS-HD MA, bit-perfect</li>
+<li><b>✓</b>Not affected by tvOS updates</li>
+<li class="lk"><a href="https://gist.github.com/VeranuVW/a380907cc100ce1b661230c8a4ad3ff8"><b>!</b>Needs an HDMI input on the soundbar/AVR. Sonos only has eARC, so it needs an eARC audio extractor in between. <u>See the Sonos setup guide →</u></a></li>
+</ul>
+</section>
+</div>
+<div class="modal" id="modal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+<div class="mhead"><div><h2 id="mTitle"></h2><p id="mSub"></p></div><button class="x" id="mClose" type="button" aria-label="Close">×</button></div>
+<div class="legend"><span><span class="f yes">DD+</span> works</span><span><span class="f core">DTS</span> core only / partly</span><span><span class="f no">TrueHD</span> doesn’t work</span><span>Click a card for all details</span></div>
+<div class="grid" id="mList"></div>
+</div></div>
+
+
+
+<style>
+.sniff{padding:44px 0 56px}
+.sniff h2{font-size:clamp(26px,4vw,38px);max-width:22ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:18px}
+.cols div{background:var(--card);border:1px solid var(--line);box-shadow:var(--glass);border-radius:24px;padding:20px}
+.cols h3{font-size:18px;margin-bottom:6px}
+.cols p{margin:0;max-width:60ch}
+</style>
+<section class="sniff" id="sniff"><div class="wrap">
+<h2>What “sniff” means, and how to check it</h2>
+<div class="cols">
+<div><h3>The short version</h3><p>Some soundbars and AVRs look inside the incoming audio for a Dolby or DTS signature, even when the source announces it as regular PCM. If they find one, they switch to decoding it. That auto-detection is “sniffing”.</p></div>
+<div><h3>Why it matters for Zappy</h3><p>Whether bitstream reaches your speakers intact depends on the audio device recognising it. A device that sniffs shows the real format; one that doesn’t may show PCM or play noise.</p></div>
+<div><h3>How to test yours</h3><p>Play a TrueHD Atmos or DTS-HD track in Zappy and look at the soundbar app or AVR display. “Dolby TrueHD / Atmos” or “DTS-HD MA” means it sniffs. “PCM” or “Multi Ch In”, or loud static, means it doesn’t (or the chain in between changes the signal).</p></div>
+</div>
+</div></section>
+
+<style>
+.learn{padding:48px 0 64px}
+.learn h2{font-size:clamp(26px,4vw,38px);max-width:24ch}
+.learn .cols div{background:var(--soft)}
+.learn p,.learn li{color:var(--ink2)}
+.learn ul{margin:6px 0 0;padding-left:18px}
+.learn li{margin:4px 0}
+.learn code{background:rgba(255,255,255,.12);padding:1px 5px;border-radius:5px}
+.learn a{color:var(--acc)}
+</style>
+<section class="learn" id="learned"><div class="wrap">
+<h2>What testers have found so far</h2>
+<div class="cols">
+<div><h3>Two conditions</h3><p>Lossless bitstream (TrueHD, DTS-HD, DTS:X) works when <b>either</b> the soundbar/AVR sniffs, <b>or</b> the TV in between adds the missing flag. In both cases the TV must pass the stream on untouched. A device that doesn’t sniff, plugged straight into the Apple TV, plays static.</p></div>
+<div><h3>Usually works</h3><ul><li>Sonos, Samsung HW-Q990F / Q990H / Q930F: these sniff</li><li>Sony TVs (A95L, A90J, Bravia 8 / 8 II): they add the flag, so any AVR behind them works</li><li>Rooted LG with <a href="https://github.com/qooode/lg-earc-192k">lg-earc-192k</a>, AV Receiver Fix on for AVRs</li><li>Hisense U7N, ezcoo 2.1 extractor on Atmos EDID</li></ul></div>
+<div><h3>Usually doesn’t (yet)</h3><ul><li>Samsung S90D/S90F, Philips, Panasonic HZ1000 and stock LG change the stream</li><li>Most Denon, Marantz, Yamaha, Sony and NAD AVRs, Samsung Q990D/Q950 and Sony HT-A7000 don’t sniff when connected directly</li><li>Feintech AX310/AX340 as TV bypass</li><li>Apple TV 4K 1st/2nd gen and HD: DD, DD+ and DTS core only</li></ul></div>
+<div><h3>Settings that matter</h3><p>Apple TV: tvOS 27.3, Change Format <code>Off</code>, Dolby Atmos <code>On</code>, Continuous Audio Connection, Reduce Loud Sounds, Enhance Dialogue and menu/click sounds <code>Off</code>. TV: eARC on, Digital Sound Output <code>Pass Through</code>, no audio delay or sound processing. After changing anything, re-authorise the HDMI connection in Zappy.</p></div>
+</div>
+</div></section>
+
+
+
+<script>
+{
+const FMT=[["truehd_atmos","TrueHD Atmos"],["truehd","TrueHD 7.1/5.1"],["ddp_atmos","DD+ Atmos"],["ddp","DD+ 5.1/7.1"],["dd","Dolby Digital"],["dtsx","DTS:X"],["dtshd","DTS-HD MA"],["dts","DTS"],["lpcm","LPCM multichannel"]];
+const VAL={yes:"Works",core:"Core only / partly",no:"Doesn’t work"};
+const ST={works:"Works",partial:"Partly works",fails:"Doesn’t work"};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let rows=[];
+
+
+function chainHtml(s){return String(s||"").split(/\s*(?:→|->|>)\s*/).filter(Boolean).map(p=>`<span>${esc(p)}</span>`).join("<i>→</i>")}
+
+const RANK={works:0,partial:1,fails:2};
+const VAGUE=/not reported|model unknown|unknown model|^\s*(sonos|samsung|denon|marantz|yamaha|onkyo|nad|lg|sony|bose|jbl)\s*$/i;
+const byStatus=(a,b)=>(RANK[a.status]??3)-(RANK[b.status]??3)||String(b.date).localeCompare(String(a.date));
+function tvGroup(r){const t=String(r.tv||""),all=[t,r.tvfw,r.extra].join(" ");
+  if(/projector/i.test(t))return "Projector";
+  if(!t||/not reported/i.test(t))return "TV not reported";
+  if(/^lg/i.test(t))return /rooted|earc-192k|unlock/i.test(all)?"LG (rooted + unlock)":"LG (stock)";
+  return t.split(/[\s(]/)[0];}
+function audioGroup(r){const a=String(r.audio||""),type=r.atype==="AVR"?"AVR":"Soundbar";
+  let n=/sonos/i.test(a)?"Sonos":/q990/i.test(a)?"Samsung Q990":/samsung/i.test(a)?"Samsung (other)":(a.split(/[\s(]/)[0]||"Other");
+  return {key:n+"|"+type,name:n,type};}
+const ICON={works:"✓",partial:"~",fails:"✕",unknown:"?"};
+const WORD={works:"Works",partial:"Lossy only",fails:"Doesn’t work",unknown:"Not tested yet"};
+const groupBy=(rs,f)=>{const m=new Map();rs.forEach(r=>{const k=f(r);if(!m.has(k))m.set(k,[]);m.get(k).push(r)});return m};
+const audName=r=>String(r.audio||"").split(" + ")[0].replace(/\s*\((model|version) not reported\)/i," (model unknown)").replace(/\s*\(as reported\)|\s*\(Gen 1\)/i,"").trim()||"Unknown";
+const TVST={"LG (stock)":"partial","Samsung":"partial","Philips":"partial","Panasonic":"fails","Sony":"works","LG (rooted + unlock)":"works","Hisense":"works","Projector":"works"};
+const CLEAN=["Hisense","Projector"],FIXES=["Sony","LG (rooted + unlock)"],LOSSY=["LG (stock)","Samsung","Philips","Panasonic"];
+const best=rs=>rs.slice().sort(byStatus)[0]?.status||"unknown";
+const TVNOTE={"Sony":"Adds the missing flag, so even AVRs that don’t sniff work (A95L, A90J, Bravia 8 / 8 II). An older XH9505 didn’t.",
+"LG (rooted + unlock)":"Works after rooting + the lg-earc-192k unlock. Turn on AV Receiver Fix for AVRs.",
+"LG (stock)":"Changes the stream: only DD, DD+ and DTS. Root it, or bypass the TV with an ezcoo 2.1.",
+"Samsung":"Changes the stream: lossy only so far.","Philips":"Blocks TrueHD / DTS-HD: lossy only.","Panasonic":"Didn’t pass bitstream in the one test.",
+"Hisense":"U7N passes the stream untouched.","Projector":"AetherionMax and Hisense C5 pass the stream untouched.","TV not reported":"Setups where the Apple TV goes straight into the audio device."};
+const SNIFF={yes:"Sniffs: works plugged in directly or behind a clean TV.",no:"Doesn’t sniff: needs a Sony TV or rooted LG in between.",unknown:""};
+function rowHtml(name,rs,note,fixed){const st=fixed||best(rs),n=rs.length,i=views.push({title:name,sub:`${WORD[st]} · ${n} setup${n>1?"s":""} tested`,rows:rs.slice().sort(byStatus)})-1;
+  return `<button class="row" type="button" data-v="${i}"><div class="b bg-${st}">${ICON[st]}</div><strong>${esc(name)}<em class="t-${st}">${WORD[st]}</em></strong><span>${esc(note||`${n} setup${n>1?"s":""} tested`)}</span></button>`;}
+function render(){
+  $("msg").textContent=rows.length?"":"No setups yet — be the first to add one.";
+  views=[];
+  const ord=m=>[...m.keys()].sort((a,b)=>(RANK[best(m.get(a))]??3)-(RANK[best(m.get(b))]??3)||/not reported/i.test(a)-/not reported/i.test(b)||m.get(b).length-m.get(a).length||a.localeCompare(b));
+  const tvs=groupBy(rows,tvGroup);
+  tvs.delete("TV not reported");
+  const tvOrd=[...tvs.keys()].sort((a,b)=>(RANK[TVST[a]||best(tvs.get(a))]??3)-(RANK[TVST[b]||best(tvs.get(b))]??3)||tvs.get(b).length-tvs.get(a).length);
+  $("gTv").innerHTML=tvOrd.map(g=>rowHtml(g,tvs.get(g),TVNOTE[g],TVST[g])).join("");
+  for(const [id,type] of [["gBar","Soundbar"],["gAvr","AVR"]]){
+    const m=groupBy(rows.filter(r=>(r.atype==="AVR"?"AVR":"Soundbar")===type),audName);
+    $(id).innerHTML=ord(m).map(g=>{const rs=m.get(g),sn=rs.some(r=>r.sniff==="yes")?"yes":rs.some(r=>r.sniff==="no")?"no":"unknown";return rowHtml(g,rs,SNIFF[sn])}).join("");
+  }
+  // picker options
+  const keepT=$("pTv").value,keepA=$("pAud").value;
+  $("pTv").innerHTML='<option value="">Choose your TV…</option>'+tvOrd.map(g=>`<option>${esc(g)}</option>`).join("")+'<option value="direct">Apple TV goes straight into the soundbar/AVR</option>';
+  const auds=groupBy(rows,audName),byType=t=>[...auds.keys()].filter(k=>auds.get(k).some(r=>(r.atype==="AVR"?"AVR":"Soundbar")===t)).sort();
+  $("pAud").innerHTML='<option value="">Choose your soundbar / AVR…</option>'+[["Soundbars","Soundbar"],["AVRs","AVR"]].map(([l,t])=>`<optgroup label="${l}">${byType(t).map(k=>`<option>${esc(k)}</option>`).join("")}</optgroup>`).join("");
+  $("pTv").value=keepT;$("pAud").value=keepA;verdict();
+}
+function verdict(){
+  const tv=$("pTv").value,au=$("pAud").value,el=$("verdict");
+  if(!tv||!au){el.innerHTML='<div class="big bg-unknown">?</div><div><h3>Choose your devices</h3><p>The answer shows up here.</p></div>';return}
+  const isDirect=r=>/not reported/i.test(r.tv||"")||!/→.*→/.test(r.chain||"")&&/direct|HDMI in|HDMI 1/i.test(r.chain||"");
+  const audRows=rows.filter(r=>audName(r)===au);
+  const match=audRows.filter(r=>tv==="direct"?isDirect(r):tvGroup(r)===tv);
+  let st,h,p,guess=false;
+  if(match.length){st=best(match);const top=match.slice().sort(byStatus)[0];
+    const ok=FMT.filter(([k])=>top.formats?.[k]==="yes").map(([,l])=>l);
+    h=WORD[st];p=(ok.length?"Confirmed: "+ok.join(", ")+". ":"")+(st==="partial"?"Lossless (TrueHD / DTS-HD) didn’t come through; DD, DD+ and DTS do.":st==="fails"?"Testers got static or no bitstream.":"")+` Based on ${match.length} tested setup${match.length>1?"s":""}.`;}
+  else{const sn=audRows.some(r=>r.sniff==="yes")?"yes":audRows.some(r=>r.sniff==="no")?"no":"unknown";
+    const tvRows=rows.filter(r=>tvGroup(r)===tv),tvOk=tv==="direct"?null:best(tvRows);
+    const isAvr=audRows.some(r=>r.atype==="AVR");
+    st=tv==="direct"?(sn==="yes"?"works":sn==="no"?"partial":"unknown")
+      :FIXES.includes(tv)?"works":LOSSY.includes(tv)?"partial":CLEAN.includes(tv)?(sn==="yes"?"works":sn==="no"?"partial":"unknown"):"unknown";
+    guess=true;h=st==="unknown"?"Not tested yet":"Probably: "+WORD[st].toLowerCase();
+    const why=tv==="direct"?(sn==="yes"?"This device sniffs, so plugging the Apple TV straight in should give full bitstream.":sn==="no"?"This device doesn’t sniff: plugged in directly, expect DD, DD+ and DTS but static on TrueHD / DTS-HD.":"Nobody has tested this device plugged in directly yet.")
+      :FIXES.includes(tv)?`${tv} fixes the stream itself, so any soundbar or AVR behind it should get full bitstream.`
+      :LOSSY.includes(tv)?`${tv} changes the stream on the way through, so expect DD, DD+ and DTS only.`+(sn==="yes"&&!isAvr&&!/sonos/i.test(au)?" Plugging the Apple TV straight into the soundbar may give you everything.":/sonos/i.test(au)?" Sonos has no HDMI input: root the LG or use an ezcoo 2.1 to bypass the TV.":"")
+      :`${tv} passes the stream untouched. `+(SNIFF[sn]||"Whether this device sniffs is still unknown.");
+    p=why+" Not tested with this exact pair yet: add your result below.";}
+  const i=views.push({title:`${tv==="direct"?"Direct":tv} + ${au}`,sub:h,rows:(match.length?match:audRows).slice().sort(byStatus)})-1;
+  el.innerHTML=`<div class="big bg-${st}"${guess?' style="opacity:.55"':""}>${ICON[st]}</div><div><h3 class="t-${st==="unknown"?"x":st}">${esc(h)}</h3><p>${esc(p)}</p><button class="lnk" type="button" data-v="${i}">${match.length?"See the setups":"See all setups with "+esc(au)}</button>${st==="works"?"":`<div class="abmini">Want everything, including TrueHD and DTS-HD? <a href="https://audiobridge.zappy-app.dev/early-access">AudioBridge</a> works with every Apple TV and any soundbar/AVR with an HDMI input${/sonos/i.test(au)?" (for Sonos: via an eARC audio extractor, since Sonos has no HDMI input — <a href=\"https://gist.github.com/VeranuVW/a380907cc100ce1b661230c8a4ad3ff8\">see the Sonos guide</a>)":""}.</div>`}</div>`;
+}
+$("pTv").addEventListener("change",verdict);$("pAud").addEventListener("change",verdict);
+function openView(i){const v=views[i];if(!v)return;
+  $("mTitle").textContent=v.title;$("mSub").textContent=v.sub;$("mList").innerHTML=v.rows.map(card).join("");
+  $("modal").hidden=false;document.body.classList.add("lock");$("mClose").focus();}
+function closeView(){$("modal").hidden=true;document.body.classList.remove("lock")}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b)openView(+b.dataset.v)});
+$("mClose").addEventListener("click",closeView);
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeView()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("modal").hidden)closeView()});
+function card(r){{
+    const f=FMT.filter(([k])=>r.formats?.[k]).map(([k,l])=>`<span class="f ${esc(r.formats[k])}" title="${esc(VAL[r.formats[k]]||"")}">${l}</span>`).join("");
+    const sniff=r.sniff==="yes"?"sniffs":r.sniff==="no"?"no sniff":"sniff unknown";
+    return `<button class="card" type="button" aria-expanded="false" data-id="${esc(r.id)}">
+<div class="top"><h3>${esc(r.audio)} <small style="font-weight:400;color:var(--mute);font-size:14px">· ${esc(r.atype)} · ${sniff}</small></h3><span class="pill ${esc(r.status)}">${esc(ST[r.status]||"")}</span></div>
+<div class="chain">${chainHtml(r.chain)}</div>
+<div class="fmts">${f||'<span class="meta">No formats reported</span>'}</div>
+<div class="meta">${esc(r.tv)} · ${esc(r.atv)} · tvOS ${esc(r.tvos||"?")}</div>
+<div class="more"><dl>
+<dt>TV</dt><dd>${esc(r.tv)}${r.tvfw?" ("+esc(r.tvfw)+")":""}</dd>
+<dt>Apple TV</dt><dd>${esc(r.atv)}, tvOS ${esc(r.tvos||"?")}</dd>
+<dt>Audio device</dt><dd>${esc(r.audio)} (${esc(r.atype)})</dd>
+<dt>Sniff</dt><dd>${esc(r.sniff==="yes"?"Yes":r.sniff==="no"?"No":"Unknown")}</dd>
+${r.extra?`<dt>Extra / tweaks</dt><dd>${esc(r.extra)}</dd>`:""}
+${r.zappy?`<dt>Zappy</dt><dd>${esc(r.zappy)}</dd>`:""}
+${FMT.filter(([k])=>r.formats?.[k]).map(([k,l])=>`<dt>${l}</dt><dd>${esc(VAL[r.formats[k]])}</dd>`).join("")}
+${r.notes?`<dt>Notes</dt><dd>${esc(r.notes)}</dd>`:""}
+<dt>Tested by</dt><dd>${esc(r.tester)}${r.date?", "+esc(r.date):""}</dd>
+</dl></div></button>`}}
+$("mList").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)c.setAttribute("aria-expanded",c.getAttribute("aria-expanded")==="true"?"false":"true")});
+
+fetch("chains.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{rows=d.filter(r=>!VAGUE.test(String(r.audio||""))).sort(byStatus);render()}).catch(()=>{$("msg").textContent="The list couldn’t load right now. Reload the page to try again."});
+}
+</script>
+</body>
+</html>
