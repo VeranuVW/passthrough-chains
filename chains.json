@@ -832,7 +832,7 @@
   "atype": "Soundbar",
   "audio": "Sonos Arc",
   "sniff": "yes",
-  "chain": "Apple TV → HDMI → eARC → Sonos",
+  "chain": "Apple TV → LG OLED77C5PUA → eARC → Sonos Arc",
   "extra": "",
   "status": "works",
   "formats": {
@@ -840,7 +840,7 @@
    "truehd": "yes",
    "ddp_atmos": "yes"
   },
-  "notes": "",
+  "notes": "LG C5 has no DTS at all.",
   "date": "2026-12-23"
  }
 ]
