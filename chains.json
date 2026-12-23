@@ -873,10 +873,10 @@
    "ddp_atmos": "yes",
    "dd": "yes",
    "dtsx": "yes",
-   "dtshd": "yes",
+   "dtshd": "no",
    "dts": "yes"
   },
-  "notes": "Works without root, confirmed with screenshots (DTS-HD) and TrueHD Atmos. The only LG so far that passes bitstream without root.",
+  "notes": "Works without root: TrueHD Atmos confirmed. DTS-HD is detected (screenshots) but gives no sound. The only LG so far that passes bitstream without root.",
   "date": "2026-12-22"
  },
  {
