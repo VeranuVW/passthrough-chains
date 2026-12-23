@@ -820,5 +820,27 @@
   },
   "notes": "Full passthrough with the Apple TV plugged straight into the soundbar. TrueHD confirmed; other formats not tested, but should work as far as the soundbar supports them.",
   "date": "2026-12-21"
+ },
+ {
+  "id": "gh-2",
+  "tester": "toad",
+  "tv": "LG OLED77C5PUA",
+  "tvfw": "43.22.04, rooted (confirmed Dec. 19) + plugin",
+  "atv": "Apple TV 4K (3rd gen, 128 GB)",
+  "tvos": "27.3",
+  "zappy": "Zappy 815 through current (818)",
+  "atype": "Soundbar",
+  "audio": "Sonos Arc",
+  "sniff": "yes",
+  "chain": "Apple TV → HDMI → eARC → Sonos",
+  "extra": "",
+  "status": "works",
+  "formats": {
+   "truehd_atmos": "yes",
+   "truehd": "yes",
+   "ddp_atmos": "yes"
+  },
+  "notes": "",
+  "date": "2026-12-23"
  }
 ]
