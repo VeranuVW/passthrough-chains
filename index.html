@@ -123,7 +123,7 @@ body.lock{overflow:hidden}
 <div class="verdict" id="verdict"><div class="big bg-unknown">?</div><div><h3>Choose your devices</h3><p>The answer shows up here.</p></div></div>
 </section>
 <style>.lgnote{margin-top:22px;display:flex;gap:16px;align-items:center;border-radius:24px;padding:18px 20px;background:rgba(255,181,71,.1);border:1px solid rgba(255,181,71,.4)}.lgnote .big{flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:var(--part);color:#000;font:800 22px Inter,sans-serif}.lgnote p{margin:4px 0 0;color:var(--ink2)}.lgnote a{color:var(--acc);font-weight:600}</style>
-<div class="lgnote"><div class="big">!</div><div><strong>LG TV? You need root.</strong><p>Every LG TV changes the stream unless it’s rooted. Check if yours can be rooted at <a href="https://cani.rootmy.tv/">cani.rootmy.tv</a>, then install the <a href="https://github.com/qooode/lg-earc-192k">lg-earc-192k</a> unlock (turn on AV Receiver Fix if you have an AVR). <b>Note:</b> LG G5 / C5 and newer (2025+) have no DTS at all, so DTS, DTS-HD and DTS:X won’t work through them, even rooted. Can’t root, or need DTS? <a href="https://audiobridge.zappy-app.dev/early-access">AudioBridge</a> skips the TV entirely.</p></div></div>
+<div class="lgnote"><div class="big">!</div><div><strong>LG TV? You most likely need root.</strong><p>Almost every LG TV changes the stream unless it’s rooted (one exception so far: an LG C3 on webOS 26 with a Samsung HW-Q990D worked without root). Check if yours can be rooted at <a href="https://cani.rootmy.tv/">cani.rootmy.tv</a>, then install the <a href="https://github.com/qooode/lg-earc-192k">lg-earc-192k</a> unlock (turn on AV Receiver Fix if you have an AVR). <b>Note:</b> LG G5 / C5 and newer (2025+) have no DTS at all, so DTS, DTS-HD and DTS:X won’t work through them, even rooted. Can’t root, or need DTS? <a href="https://audiobridge.zappy-app.dev/early-access">AudioBridge</a> skips the TV entirely.</p></div></div>
 <section id="glance">
 <h2>At a glance</h2>
 <p class="sub">The best result anyone got with each device. Tap a row to see the setups behind it.</p>
@@ -222,7 +222,7 @@ legend{font-weight:600;font-size:14px;padding:0 6px}
 <div class="cols">
 <div><h3>Two conditions</h3><p>Lossless bitstream (TrueHD, DTS-HD, DTS:X) works when <b>either</b> the soundbar/AVR sniffs, <b>or</b> the TV in between adds the missing flag. In both cases the TV must pass the stream on untouched. A device that doesn’t sniff, plugged straight into the Apple TV, plays static.</p></div>
 <div><h3>Usually works</h3><ul><li>Sonos, Samsung HW-Q990F / Q990H / Q930F: these sniff</li><li>Sony TVs (A95L, A90J, Bravia 8 / 8 II): they add the flag, so any AVR behind them works</li><li>LG only when rooted with <a href="https://github.com/qooode/lg-earc-192k">lg-earc-192k</a> (AV Receiver Fix on for AVRs). LG G5 / C5 and newer have no DTS at all</li><li>Hisense U7N, ezcoo 2.1 extractor on Atmos EDID</li></ul></div>
-<div><h3>Usually doesn’t (yet)</h3><ul><li>Every LG that isn’t rooted, Samsung S90D/S90F, Philips and Panasonic HZ1000 change the stream</li><li>Most Denon, Marantz, Yamaha, Sony and NAD AVRs, Samsung Q990D/Q950 and Sony HT-A7000 don’t sniff when connected directly</li><li>Feintech AX310/AX340 as TV bypass</li><li>Apple TV 4K 1st/2nd gen and HD: DD, DD+ and DTS core only</li></ul></div>
+<div><h3>Usually doesn’t (yet)</h3><ul><li>Almost every LG that isn’t rooted, Samsung S90D/S90F, Philips and Panasonic HZ1000 change the stream</li><li>Most Denon, Marantz, Yamaha, Sony and NAD AVRs, Samsung Q990D/Q950 and Sony HT-A7000 don’t sniff when connected directly</li><li>Feintech AX310/AX340 as TV bypass</li><li>Apple TV 4K 1st/2nd gen and HD: DD, DD+ and DTS core only</li></ul></div>
 <div><h3>Settings that matter</h3><p>Apple TV: tvOS 27.3, Change Format <code>Off</code>, Dolby Atmos <code>On</code>, Continuous Audio Connection, Reduce Loud Sounds, Enhance Dialogue and menu/click sounds <code>Off</code>. TV: eARC on, Digital Sound Output <code>Pass Through</code>, no audio delay or sound processing. After changing anything, re-authorise the HDMI connection in your app if it has that option.</p></div>
 </div>
 </div></section>
@@ -270,7 +270,7 @@ const CLEAN=["Hisense","Projector"],FIXES=["Sony","LG (rooted + unlock)"],LOSSY=
 const best=rs=>rs.slice().sort(byStatus)[0]?.status||"unknown";
 const TVNOTE={"Sony":"Adds the missing flag, so even AVRs that don’t sniff work (A95L, A90J, Bravia 8 / 8 II). An older XH9505 didn’t.",
 "LG (rooted + unlock)":"Root + the lg-earc-192k unlock: full bitstream. Turn on AV Receiver Fix for AVRs. G5 / C5 and newer: no DTS.",
-"LG (not rooted)":"Every LG needs root for bitstream. Without it you only get DD, DD+ and DTS.",
+"LG (not rooted)":"Almost every LG needs root for bitstream. Without it you usually only get DD, DD+ and DTS.",
 "Samsung":"Changes the stream: lossy only so far.","Philips":"Blocks TrueHD / DTS-HD: lossy only.","Panasonic":"Didn’t pass bitstream in the one test.",
 "Hisense":"U7N passes the stream untouched.","Projector":"AetherionMax and Hisense C5 pass the stream untouched.","TV not reported":"Setups where the Apple TV goes straight into the audio device."};
 const SNIFF={yes:"Sniffs: works plugged in directly or behind a clean TV.",no:"Doesn’t sniff: needs a Sony TV or rooted LG in between.",unknown:""};
@@ -304,7 +304,7 @@ function verdict(){
   let st,h,p,guess=false;
   if(match.length){st=best(match);const top=match.slice().sort(byStatus)[0];
     const ok=FMT.filter(([k])=>top.formats?.[k]==="yes").map(([,l])=>l);
-    h=WORD[st];p=(/^LG/.test(tv)?"LG G5 / C5 and newer have no DTS at all. ":"")+(tv==="LG (not rooted)"?"Every LG TV needs root for bitstream: root it and install the lg-earc-192k unlock. ":"")+(ok.length?"Confirmed: "+ok.join(", ")+". ":"")+(st==="partial"?"Lossless (TrueHD / DTS-HD) didn’t come through; DD, DD+ and DTS do.":st==="fails"?"Testers got static or no bitstream.":"")+` Based on ${match.length} tested setup${match.length>1?"s":""}`+(connOf(top)?`, connected ${connOf(top)==="Direct"?"directly":CONNL[connOf(top)].replace("Via","via")}`:"")+".";}
+    h=WORD[st];p=(/^LG/.test(tv)?"LG G5 / C5 and newer have no DTS at all. ":"")+(tv==="LG (not rooted)"&&st!=="works"?"Almost every LG TV needs root for bitstream: root it and install the lg-earc-192k unlock. ":tv==="LG (not rooted)"?"This combination worked without root, which is rare for LG. ":"")+(ok.length?"Confirmed: "+ok.join(", ")+". ":"")+(st==="partial"?"Lossless (TrueHD / DTS-HD) didn’t come through; DD, DD+ and DTS do.":st==="fails"?"Testers got static or no bitstream.":"")+` Based on ${match.length} tested setup${match.length>1?"s":""}`+(connOf(top)?`, connected ${connOf(top)==="Direct"?"directly":CONNL[connOf(top)].replace("Via","via")}`:"")+".";}
   else{const sn=audRows.some(r=>r.sniff==="yes")?"yes":audRows.some(r=>r.sniff==="no")?"no":"unknown";
     const tvRows=rows.filter(r=>tvGroup(r)===tv),tvOk=tv==="direct"?null:best(tvRows);
     const isAvr=audRows.some(r=>r.atype==="AVR");
@@ -313,7 +313,7 @@ function verdict(){
     guess=true;h=st==="unknown"?"Not tested yet":"Probably: "+WORD[st].toLowerCase();
     const why=tv==="direct"?(sn==="yes"?"This device sniffs, so plugging the Apple TV straight in should give full bitstream.":sn==="no"?"This device doesn’t sniff: plugged in directly, expect DD, DD+ and DTS but static on TrueHD / DTS-HD.":"Nobody has tested this device plugged in directly yet.")
       :FIXES.includes(tv)?`${tv} fixes the stream itself, so any soundbar or AVR behind it should get full bitstream.`
-      :tv==="LG (not rooted)"?"Every LG TV needs to be rooted for bitstream. Without root, expect DD, DD+ and DTS only. Root it and install the lg-earc-192k unlock, then you get everything (except DTS on LG G5 / C5 and newer, which have no DTS at all)."
+      :tv==="LG (not rooted)"?"Almost every LG TV needs to be rooted for bitstream. Without root, expect DD, DD+ and DTS only. Root it and install the lg-earc-192k unlock, then you get everything (except DTS on LG G5 / C5 and newer, which have no DTS at all)."
       :LOSSY.includes(tv)?`${tv} changes the stream on the way through, so expect DD, DD+ and DTS only.`+(sn==="yes"&&!isAvr&&!/sonos/i.test(au)?" Plugging the Apple TV straight into the soundbar may give you everything.":/sonos/i.test(au)?" Sonos has no HDMI input: root the LG or use an ezcoo 2.1 to bypass the TV.":"")
       :`${tv} passes the stream untouched. `+(SNIFF[sn]||"Whether this device sniffs is still unknown.");
     p=why+" Not tested with this exact pair yet: add your result below.";}
