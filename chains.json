@@ -337,20 +337,30 @@
  },
  {
   "id": "marcel-g2",
-  "atv": "Apple TV 4K (gen not reported)",
+  "atv": "Apple TV 4K (3rd gen, 128 GB)",
   "atype": "Soundbar",
   "audio": "JBL Bar 800",
-  "chain": "Apple TV → LG G2 → eARC → JBL Bar 800 (assumed)",
-  "date": "2026-12-20",
+  "chain": "Apple TV → LG OLED65G29LA HDMI 4 → eARC → JBL Bar 800",
+  "date": "2026-12-22",
   "extra": "",
-  "formats": {},
-  "notes": "Reported as working; chain and formats not given.",
-  "sniff": "unknown",
+  "formats": {
+   "truehd_atmos": "yes",
+   "truehd": "yes",
+   "ddp_atmos": "yes",
+   "ddp": "yes",
+   "dd": "yes",
+   "dtsx": "no",
+   "dtshd": "no",
+   "dts": "no",
+   "lpcm": "yes"
+  },
+  "notes": "All Dolby formats and LPCM work; DTS, DTS-HD and DTS:X don’t.",
+  "sniff": "yes",
   "status": "works",
   "tester": "marcel253",
-  "tv": "LG G2",
-  "tvfw": "",
-  "tvos": "",
+  "tv": "LG OLED65G29LA (G2)",
+  "tvfw": "webOS 26 - 43.22.27, rooted + lg-earc-192k",
+  "tvos": "27",
   "zappy": ""
  },
  {
@@ -842,5 +852,31 @@
   },
   "notes": "LG C5 has no DTS at all.",
   "date": "2026-12-23"
+ },
+ {
+  "id": "gf-ankit-c3-q990d",
+  "tester": "Ankit Vijay",
+  "tv": "LG C3",
+  "tvfw": "webOS 26, not rooted, no lg-earc-192k",
+  "atv": "Apple TV 4K (3rd gen, 128 GB)",
+  "tvos": "27.3",
+  "zappy": "",
+  "atype": "Soundbar",
+  "audio": "Samsung HW-Q990D",
+  "sniff": "yes",
+  "chain": "Apple TV → LG C3 HDMI → eARC → Samsung HW-Q990D",
+  "extra": "",
+  "status": "works",
+  "formats": {
+   "truehd_atmos": "yes",
+   "truehd": "yes",
+   "ddp_atmos": "yes",
+   "dd": "yes",
+   "dtsx": "yes",
+   "dtshd": "yes",
+   "dts": "yes"
+  },
+  "notes": "Reported as working without root, which goes against all other LG reports. Still to be confirmed.",
+  "date": "2026-12-22"
  }
 ]
