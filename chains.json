@@ -878,5 +878,26 @@
   },
   "notes": "Works without root, confirmed with screenshots (DTS-HD) and TrueHD Atmos. The only LG so far that passes bitstream without root.",
   "date": "2026-12-22"
+ },
+ {
+  "id": "gf-dogotcat-vidda",
+  "tester": "dogotcat",
+  "tv": "Vidda C3 Pro projector",
+  "tvfw": "Vidda OS",
+  "atv": "Apple TV 4K (4th gen)",
+  "tvos": "27.3",
+  "zappy": "",
+  "atype": "Soundbar",
+  "audio": "Samsung HW-Q990H",
+  "sniff": "yes",
+  "chain": "Apple TV → Vidda C3 Pro projector → eARC → Samsung HW-Q990H",
+  "extra": "",
+  "status": "works",
+  "formats": {
+   "truehd_atmos": "yes",
+   "dtshd": "yes"
+  },
+  "notes": "",
+  "date": "2026-12-23"
  }
 ]
