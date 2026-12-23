@@ -41,7 +41,7 @@ jobs:
               atype: g('Audio device type') === 'AVR' ? 'AVR' : 'Soundbar',
               audio: g('Soundbar / AVR (brand + exact model)'),
               sniff: ({"Yes":"yes","No":"no"})[g('Does it sniff the bitstream?')] || 'unknown',
-              chain: g('How is it connected?'),
+              chain: g('How is it connected?').replace(/\s*(->|=>|>|→)\s*/g, ' → ').replace(/\bATV\b/g, 'Apple TV'),
               extra: g('Extra hardware or settings'),
               status: ({"Works":"works","Partly works":"partial","Doesn't work":"fails"})[g('Overall result')] || 'partial',
               formats,

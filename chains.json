@@ -591,11 +591,11 @@
  },
  {
   "id": "synnc-c3",
-  "atv": "Apple TV 4K (3rd gen)",
+  "atv": "Apple TV 4K (3rd gen, 128 GB)",
   "atype": "Soundbar",
   "audio": "Sonos Arc Ultra + 2× Sub + 2× Era 300",
-  "chain": "Apple TV → LG C3 → eARC → Sonos Arc Ultra",
-  "date": "2026-12-20",
+  "chain": "Apple TV → LG OLED65C34LA → eARC → Sonos Arc Ultra",
+  "date": "2026-12-22",
   "extra": "Rooted LG with the lg-earc-192k unlock",
   "formats": {
    "truehd_atmos": "yes"
@@ -604,10 +604,10 @@
   "sniff": "yes",
   "status": "works",
   "tester": ".synnc",
-  "tv": "LG C3 (rooted)",
-  "tvfw": "",
-  "tvos": "",
-  "zappy": ""
+  "tv": "LG OLED65C34LA (C3)",
+  "tvfw": "webOS 25 / 10.2.2-58, rooted + lg-earc-192k",
+  "tvos": "27.3",
+  "zappy": "813"
  },
  {
   "id": "thart-x3800h",
